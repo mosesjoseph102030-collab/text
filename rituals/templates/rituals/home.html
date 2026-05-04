@@ -1,0 +1,41 @@
+{% extends 'rituals/base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>MysticTasks</h1>
+    <p class="subtitle">Forge quests. Complete rituals. Transform your reality.</p>
+</section>
+
+<div class="container">
+    {% if user.is_authenticated %}
+        {% if quests %}
+            {% for quest in quests %}
+                <a href="{% url 'rituals:quest_detail' quest.pk %}" class="quest-card {{ quest.element }}">
+                    <div class="quest-title">
+                        {{ quest.get_element_display }} — {{ quest.title }}
+                        {% if quest.completed %} ✨{% endif %}
+                        {% if quest.is_expired %} ⏰{% endif %}
+                    </div>
+                    <p style="color:#a78bfa;">{{ quest.tasks.count }} ritual{{ quest.tasks.count|pluralize }}</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ quest.progress }}%;"></div>
+                    </div>
+                    <small style="color:#666;">{{ quest.progress }}% complete</small>
+                </a>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p style="font-size:3rem;">🔮</p>
+                <p>No quests yet. Begin your first ritual.</p>
+                <a href="{% url 'rituals:create_quest' %}" class="btn" style="margin-top:1rem;">Forge a Quest</a>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="empty-state">
+            <p style="font-size:4rem;">🏰</p>
+            <p>Enter the sanctum to begin your mystical journey.</p>
+            <a href="{% url 'login' %}" class="btn" style="margin-top:1rem;">Enter Sanctum</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

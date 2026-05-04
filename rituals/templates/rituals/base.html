@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MysticTasks — Ritual Quests</title>
+    <style>
+        :root {
+            --bg: #0d0221;
+            --surface: #1a0a3e;
+            --text: #e0d8f0;
+            --purple: #7c3aed;
+            --gold: #d4a017;
+            --star: #f59e0b;
+            --fire: #ef4444;
+            --water: #3b82f6;
+            --earth: #10b981;
+            --air: #8b5cf6;
+            --spirit: #ec4899;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            background-image: radial-gradient(1px 1px at 20px 30px, #ffffff22, transparent),
+                              radial-gradient(1px 1px at 40px 70px, #ffffff22, transparent),
+                              radial-gradient(1px 1px at 90px 40px, #ffffff22, transparent),
+                              radial-gradient(1px 1px at 130px 80px, #ffffff22, transparent);
+            background-repeat: repeat;
+            background-size: 180px 120px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(13, 2, 33, 0.9);
+            border-bottom: 1px solid #3a1a6e;
+        }
+        .logo {
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .nav-links a, .nav-links span {
+            color: var(--purple);
+            text-decoration: none;
+            margin-left: 1.5rem;
+        }
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+        }
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem 3rem;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--star);
+            text-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
+        }
+        .subtitle {
+            color: #a78bfa;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .quest-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--purple);
+            transition: transform 0.2s;
+            text-decoration: none;
+            color: var(--text);
+            display: block;
+        }
+        .quest-card:hover {
+            transform: translateX(5px);
+            border-left-color: var(--star);
+        }
+        .quest-card.fire { border-left-color: var(--fire); }
+        .quest-card.water { border-left-color: var(--water); }
+        .quest-card.earth { border-left-color: var(--earth); }
+        .quest-card.air { border-left-color: var(--air); }
+        .quest-card.spirit { border-left-color: var(--spirit); }
+        .quest-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #2a1a4e;
+            border-radius: 3px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--star);
+            border-radius: 3px;
+            transition: width 0.5s;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--purple);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+        }
+        .btn:hover { background: #6d28d9; }
+        .btn-small {
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+        }
+        .btn-delete {
+            background: #7f1d1d;
+        }
+        .btn-delete:hover { background: #991b1b; }
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #1a0a3e;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        .task-item.completed {
+            opacity: 0.5;
+        }
+        .task-toggle {
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+        .form-card {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+        .form-card input, .form-card textarea, .form-card select {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0d0221;
+            border: 1px solid #3a1a6e;
+            border-radius: 8px;
+            color: var(--text);
+            margin-top: 0.5rem;
+            font-family: 'Georgia', serif;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { color: #a78bfa; }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+        .message-toast {
+            padding: 1rem;
+            margin: 1rem;
+            border-radius: 8px;
+            background: var(--surface);
+            border-left: 3px solid var(--star);
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #4a3a6e;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'rituals:home' %}" class="logo">✨ MysticTasks</a>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <a href="{% url 'rituals:create_quest' %}">+ New Quest</a>
+                <span>{{ user.username }}</span>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Depart</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Enter the Sanctum</a>
+            {% endif %}
+        </div>
+    </nav>
+    <main>
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="message-toast">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>⚔️ Forge your rituals. Fulfill your destiny.</p>
+    </footer>
+</body>
+</html>

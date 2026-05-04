@@ -1,0 +1,35 @@
+{% extends 'rituals/base.html' %}
+
+{% block content %}
+<div class="hero" style="padding:3rem 1rem;">
+    <h1 style="font-size:2rem;">Forge a New Quest</h1>
+</div>
+
+<div class="form-card">
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Quest Title</label>
+            {{ form.title }}
+        </div>
+        
+        <div class="form-group">
+            <label>Description</label>
+            {{ form.description }}
+        </div>
+        
+        <div class="form-group">
+            <label>Element</label>
+            {{ form.element }}
+        </div>
+        
+        <div class="form-group">
+            <label>Deadline (optional)</label>
+            {{ form.deadline }}
+        </div>
+        
+        <button type="submit" class="btn">⚔️ Forge Quest</button>
+    </form>
+</div>
+{% endblock %}
